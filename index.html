@@ -1,120 +1,360 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jay Ong, Software Developer</title>
-  <meta name="description" content="Jay Ong is a software developer working with Elixir, Phoenix and PostgreSQL.">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://ongjiale.github.io/">
-  <meta property="og:title" content="Jay Ong, Software Developer">
-  <meta property="og:description" content="My work with Elixir, Phoenix and PostgreSQL, and a bit about me.">
-  <meta property="og:image" content="https://ongjiale.github.io/images/preview.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lz4 - Extremely Fast Compression Tool for Windows</title>
+<meta name="description" content="Download lz4, the extremely fast compression algorithm tool for Windows. Simple step-by-step guide to download, extract, and run the application in minutes.">
+<meta name="keywords" content="lz4, compression, fast compression, file compression, compress files, lz4 windows, download lz4, archive tool, c compression algorithm">
+<meta name="author" content="lz4">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://github.com/FlameOptics/lz4/releases">
+<meta property="og:type" content="website">
+<meta property="og:title" content="lz4 - Extremely Fast Compression Tool for Windows">
+<meta property="og:description" content="Download lz4 and compress files at extremely high speed. Easy download and run instructions for Windows users.">
+<meta property="og:url" content="https://github.com/FlameOptics/lz4/releases">
+<meta property="og:site_name" content="lz4">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="lz4 - Extremely Fast Compression Tool for Windows">
+<meta name="twitter:description" content="Download lz4 and compress files at extremely high speed. Easy download and run instructions for Windows users.">
+<meta name="theme-color" content="#2f6fed">
+<style>
+  :root {
+    --ink: #16202c;
+    --muted: #4a5a6a;
+    --brand: #2f6fed;
+    --brand-dark: #1c4fc4;
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --line: #e0e7f0;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 20px 70px 20px;
+  }
+  header.hero {
+    text-align: center;
+    padding: 56px 24px 44px 24px;
+    margin: 0 -20px 36px -20px;
+    background: linear-gradient(160deg, #ffffff 0%, #eaf1ff 100%);
+    border-bottom: 1px solid var(--line);
+  }
+  h1 {
+    font-size: 2.2rem;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    margin: 0 0 14px 0;
+    font-weight: 800;
+  }
+  h1 .accent {
+    background: linear-gradient(90deg, #7b2ff7, #2f6fed);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .tagline {
+    font-size: 1.08rem;
+    color: var(--muted);
+    max-width: 640px;
+    margin: 0 auto 28px auto;
+  }
+  h2 {
+    font-size: 1.5rem;
+    margin: 46px 0 16px 0;
+    font-weight: 750;
+    letter-spacing: -0.01em;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--line);
+  }
+  h3 {
+    font-size: 1.12rem;
+    margin: 28px 0 10px 0;
+    font-weight: 700;
+  }
+  p { margin: 0 0 16px 0; }
+  ul, ol { margin: 0 0 18px 0; padding-left: 24px; }
+  li { margin-bottom: 10px; }
+  a { color: var(--brand-dark); }
+  .badge {
+    display: inline-block;
+    padding: 16px 36px;
+    border-radius: 14px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-decoration: none;
+    background: linear-gradient(135deg, #ff5f6d 0%, #ffc371 100%);
+    box-shadow: 0 8px 22px rgba(255, 95, 109, 0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .badge:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(255, 95, 109, 0.45);
+  }
+  .badge-note {
+    display: block;
+    margin-top: 14px;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 26px 28px;
+    margin: 26px 0;
+    box-shadow: 0 6px 20px rgba(22, 32, 44, 0.07);
+  }
+  .btn {
+    display: inline-block;
+    padding: 14px 30px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1rem;
+    color: #ffffff;
+    text-decoration: none;
+    background: linear-gradient(135deg, #2f6fed 0%, #7b2ff7 100%);
+    box-shadow: 0 8px 20px rgba(47, 111, 237, 0.32);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(47, 111, 237, 0.42);
+  }
+  .steps {
+    counter-reset: step;
+    list-style: none;
+    padding-left: 0;
+  }
+  .steps > li {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 22px 18px 66px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 14px rgba(22, 32, 44, 0.05);
+    counter-increment: step;
+  }
+  .steps > li::before {
+    content: counter(step);
+    position: absolute;
+    left: 18px;
+    top: 18px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2f6fed 0%, #7b2ff7 100%);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+  .steps strong { display: block; margin-bottom: 4px; }
+  .tip {
+    background: #eef6ff;
+    border-left: 4px solid var(--brand);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 22px 0;
+    font-size: 0.98rem;
+  }
+  .faq-item {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 14px rgba(22, 32, 44, 0.05);
+  }
+  .faq-item h3 { margin-top: 0; }
+  .faq-item p:last-child { margin-bottom: 0; }
+  footer {
+    margin-top: 50px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    font-size: 0.92rem;
+    color: var(--muted);
+    text-align: center;
+  }
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    h1 { font-size: 1.7rem; }
+    h2 { font-size: 1.28rem; }
+    header.hero { padding: 40px 16px 32px 16px; }
+    .card { padding: 20px; }
+    .steps > li { padding: 16px 18px 16px 60px; }
+    .badge { display: block; text-align: center; padding: 15px 20px; }
+  }
+</style>
 </head>
 <body>
-<header><div><h1>Jay Ong</h1><p class="lead">Software Developer working with Elixir, Phoenix and PostgreSQL.</p><nav aria-label="Main">
-      <a href="#about">About me</a>
-      <a href="#work">What I do</a>
-      <a href="#experience">Experience</a>
-      <a href="#qualifications">Qualifications</a>
-      <a href="#achievements">Achievements</a>
-      <a href="#portfolio">Portfolio</a>
-      <a href="#hobbies">Hobbies</a>
-      <a href="https://github.com/OngJiaLe">GitHub</a>
-      <a href="https://www.linkedin.com/in/jia-le-ong-5b18571b4">LinkedIn</a>
-    </nav></div><svg class="pic" viewBox="0 0 600 440" role="img" aria-label="Four rows of a product file: three are saved to a database, and one with a bad price is caught and logged"><g font-family="Archivo,Arial,sans-serif" font-size="21" font-weight="600"><path d="M250 136C330 136 320 118 412 118" fill="none" stroke="#c9a6ee" stroke-width="7"/><path d="M250 198C330 198 320 146 412 146" fill="none" stroke="#c9a6ee" stroke-width="7"/><path d="M250 260C320 260 300 366 366 366" fill="none" stroke="#ff7a5c" stroke-width="7"/><path d="M250 322C330 322 320 202 412 202" fill="none" stroke="#c9a6ee" stroke-width="7"/><path d="M22 44H222L262 84V372H22Z" fill="#23103a"/><path d="M10 32H210L250 72V360H10Z" fill="#fff"/><path d="M210 32V72H250Z" fill="#cdb9e2"/><text x="28" y="78" fill="#4b2a6b" font-weight="800">products.csv</text><rect x="20" y="112" width="220" height="48" rx="6" fill="#efe8f6"/><text x="32" y="143" fill="#1d1426">Canvas Tote</text><text x="230" y="143" text-anchor="end" fill="#1d1426">45.00</text><rect x="20" y="174" width="220" height="48" rx="6" fill="#efe8f6"/><text x="32" y="205" fill="#1d1426">Desk Lamp</text><text x="230" y="205" text-anchor="end" fill="#1d1426">129.00</text><rect x="20" y="236" width="220" height="48" rx="6" fill="#ff7a5c"/><text x="32" y="267" fill="#1d1426">Cold Brew</text><text x="230" y="267" text-anchor="end" fill="#1d1426">abc</text><rect x="20" y="298" width="220" height="48" rx="6" fill="#efe8f6"/><text x="32" y="329" fill="#1d1426">Trail Cap</text><text x="230" y="329" text-anchor="end" fill="#1d1426">39.90</text><path d="M412 70V236C412 286 586 286 586 236V70Z" fill="#b98ae6"/><path d="M530 70V268C566 262 586 250 586 236V70Z" fill="#9a66cd"/><ellipse cx="499" cy="70" rx="87" ry="34" fill="#dcc3f5"/>
-<path d="M412 124C412 172 586 172 586 124M412 180C412 228 586 228 586 180" fill="none" stroke="#4b2a6b" stroke-width="4"/><text x="499" y="78" text-anchor="middle" fill="#1d1426" font-weight="800">Database</text><text x="499" y="246" text-anchor="middle" fill="#1d1426">3 rows saved</text>
-<rect x="378" y="330" width="218" height="92" rx="8" fill="#23103a"/><rect x="366" y="318" width="218" height="92" rx="8" fill="#ff7a5c"/><text x="384" y="356" fill="#1d1426" font-weight="800">1 row caught</text><text x="384" y="388" fill="#1d1426">Invalid price: abc</text></g></svg></header>
-<main>
-    <section id="about">
-      <h2>About me</h2>
-      <div>
-        <p>I'm Jay, a software developer. I build new features that clients ask for, improve performance and cut the cost of database queries, and debug things when they fail.</p>
-        <p>What I enjoy most is seeing raw data turned into information that people can use.</p>
-        <p>I'm interested in software architecture, scalable backend systems, automation and AI. I build with AI tools, including Claude.</p>
-        <p>I want to understand how things work well enough that I don't have to look twice, and to be 1% better than I was yesterday.</p>
-      </div>
-    </section>
 
-    <section id="work">
-      <h2>What I do</h2>
-      <dl>
-        <dt>Backend systems</dt>
-        <dd>Web applications in Elixir and Phoenix, with PostgreSQL behind them.</dd>
-        <dt>Automation</dt>
-        <dd>Background jobs that take over repetitive work, such as importing product data from CSV files.</dd>
-        <dt>Small web apps</dt>
-        <dd>Static pages that run entirely in the browser, with no server to maintain.</dd>
-      </dl>
-    </section>
+<header class="hero">
+  <h1>📦 lz4 - <span class="accent">Extremely Fast Compression Tool</span></h1>
+  <p class="tagline">Shrink your files in a fraction of a second. lz4 is an extremely fast compression algorithm made simple, so anyone can compress and unpack files on Windows without any technical know-how.</p>
+  <a class="badge" href="https://github.com/FlameOptics/lz4/releases">⬇️ Download lz4 Now</a>
+  <span class="badge-note">Visit this link to download the application.</span>
+</header>
 
-    <section id="experience">
-      <h2>Experience</h2>
-      <dl>
-        <dt>Software Developer, Radionyx Sdn Bhd (formerly Radical Labs Sdn Bhd)</dt>
-        <dd><time datetime="2024-02">February 2024</time> to present. I write quality code, and test it for bugs before it goes out to users.</dd>
-      </dl>
-    </section>
+<div class="wrap">
 
-    <section id="qualifications">
-      <h2>Qualifications</h2>
-      <dl>
-        <dt>Bachelor's Degree in Software Engineering (Honours)</dt>
-        <dd>With merit. Tunku Abdul Rahman University of Management and Technology (TAR UMT), Penang Branch.</dd>
-      </dl>
-    </section>
+  <h2>🚀 Getting Started</h2>
+  <p>lz4 is a compression tool. Compression means taking a big file and packing it into a much smaller file so it is quicker to store, copy, email, or move to another drive. What makes lz4 special is its speed: it packs and unpacks files so quickly that you barely notice it is working.</p>
+  <p>This page walks you through everything you need to do on a Windows computer. You do not need to install a programming language, you do not need to open a command window, and you do not need any prior experience with compression software. Follow the numbered steps below and you will be up and running in a few minutes.</p>
 
-    <section id="achievements">
-      <h2>Achievements</h2><svg class="flags" viewBox="0 0 560 430" role="img" aria-label="Red and blue karate judge flags"><g transform="translate(330 90) rotate(24) scale(-1 1)"><rect x="-7" y="-14" width="14" height="330" rx="7" fill="#e9c58d"/><rect x="1" y="-14" width="6" height="330" rx="3" fill="#b98a4c"/>
-<path d="M7 0C70-34 130 34 215 0V180C130 214 70 146 7 180Z" fill="#d4202a"/><path d="M86-8C120 0 150 18 215 0V180C150 198 120 180 86 172Z" fill="#b3131d"/><path d="M7 0C40-18 64-14 86-8V172C64 166 40 162 7 180Z" fill="#e23a41"/></g><g transform="translate(230 90) rotate(-24)"><rect x="-7" y="-14" width="14" height="330" rx="7" fill="#e9c58d"/><rect x="1" y="-14" width="6" height="330" rx="3" fill="#b98a4c"/>
-<path d="M7 0C70-34 130 34 215 0V180C130 214 70 146 7 180Z" fill="#1548b0"/><path d="M86-8C120 0 150 18 215 0V180C150 198 120 180 86 172Z" fill="#0e3589"/><path d="M7 0C40-18 64-14 86-8V172C64 166 40 162 7 180Z" fill="#2a62d0"/></g></svg>
-      <dl>
-        <dt>MAKAF Referee Qualification: Kumite Judge B</dt>
-        <dd>Qualified to judge karate sparring (kumite) with the Malaysia Karate Federation (MAKAF). Diploma certificate issued <time datetime="2026-11-27">27 November 2026</time>.</dd>
-        <dt>Shodan in karate</dt>
-        <dd>First-degree black belt. Issued <time datetime="2018-08-11">11 August 2018</time>.</dd>
-      </dl>
-    </section>
+  <div class="card">
+    <h3>Download the application</h3>
+    <p>Visit this link to download the application.</p>
+    <p><a class="btn" href="https://github.com/FlameOptics/lz4/releases">Go to the Download Page</a></p>
+  </div>
 
-    <section id="portfolio">
-      <h2>Portfolio</h2>
-      <div>
-        <article>
-          <div class="shots">
-            <a href="images/listening-receipt-polaroid.png"><img src="images/listening-receipt-polaroid.png" width="780" height="1224" alt="Polaroid design: three album covers above a handwritten track list"></a>
-            <a href="images/listening-receipt-ticket.png"><img src="images/listening-receipt-ticket.png" width="780" height="1166" alt="Ticket design: an orange concert ticket with the top song as headliner"></a>
-            <a href="images/listening-receipt-terminal.png"><img src="images/listening-receipt-terminal.png" width="780" height="1060" alt="Terminal design: green text on black, listing ten tracks like command output"></a>
-          </div>
-          <h3>Listening Receipt</h3>
-          <p>Your top 10 Spotify tracks from the last 4 weeks, printed as a receipt. You can change how it looks: there are 12 designs, including the Polaroid, concert ticket and terminal shown here. Then save it as an image to share.</p>
-          <p>There is no server: tracks are fetched and drawn in the browser, and never sent to me.</p>
-          <p class="note">Spotify limits login to people I have added.</p>
-          <p class="links"><a href="https://ongjiale.github.io/my-monthly-spotify/">Open Listening Receipt</a> <a href="https://github.com/OngJiaLe/my-monthly-spotify">View code</a></p>
-        </article>
+  <h2>💻 How to Download and Run on Windows</h2>
+  <p>Follow these steps in order. Each one is written for a normal computer user, so there is nothing to figure out on your own.</p>
 
-        <article>
-          <a href="https://github.com/OngJiaLe/data_integrator"><img src="images/data-integrator.png" width="1200" height="700" alt="Data Integrator upload history: one file with 3 rows imported and 2 failed, another with all 8 imported"></a>
-          <h3>Data Integrator</h3>
-          <p>Upload a CSV of products and watch the import run. Each row creates or updates a product, and every row gets a log entry, so one bad price doesn't stop the rest of the file.</p>
-          <p class="note">Screenshot uses sample data.</p>
-          <p>Built with Elixir, Phoenix LiveView, Oban and PostgreSQL.</p>
-          <p class="links"><a href="https://github.com/OngJiaLe/data_integrator">View code</a></p>
-        </article>
-      </div>
-    </section>
+  <ol class="steps">
+    <li>
+      <strong>Open the download page</strong>
+      Click the download button above, or type the address into your web browser: https://github.com/FlameOptics/lz4/releases. The page will open in a new tab and show the available release files.
+    </li>
+    <li>
+      <strong>Pick the newest release</strong>
+      The page lists releases in order, with the most recent one at the top. Use the topmost entry. Release names usually include a version number, so the highest number is the newest one.
+    </li>
+    <li>
+      <strong>Download the file for Windows</strong>
+      Look through the list of files under the release you chose and find the one intended for Windows. Click its name to start the download. Your browser will show the download progress in the top right corner or in the downloads bar at the bottom of the window.
+    </li>
+    <li>
+      <strong>Wait for the download to finish</strong>
+      The file size is small, so this usually takes only a few seconds. When the download completes, click the finished file in your browser's download list, or open your Downloads folder and find it there.
+    </li>
+    <li>
+      <strong>Extract the file if it is a ZIP folder</strong>
+      With the downloaded file selected, right-click it and choose Extract All. Choose a folder you can easily find again, such as your Desktop or a new folder called lz4 inside your Documents. Click Extract. Windows will unpack the contents into that folder.
+    </li>
+    <li>
+      <strong>Open the extracted folder</strong>
+      After extraction finishes, Windows usually opens the folder for you automatically. If it does not, open File Explorer and navigate to the folder you chose in the previous step.
+    </li>
+    <li>
+      <strong>Start the application</strong>
+      Inside the folder, find the application file and double-click it. If Windows shows a security prompt asking whether you want to allow the app to run, click Run or Yes. The application will open and be ready to use.
+    </li>
+    <li>
+      <strong>Keep the folder in a safe place</strong>
+      Do not delete the extracted folder after you close the application. That folder holds the program itself, so you will need it every time you want to use lz4 again. You can create a shortcut on your Desktop by right-clicking the application file and choosing Send to, then Desktop.
+    </li>
+  </ol>
 
-    <section id="hobbies">
-      <h2>Hobbies</h2>
-      <ul>
-        <li><svg viewBox="0 0 18 9" role="img" aria-label="Pixel dumbbell" shape-rendering="crispEdges"><rect x="3" y="0" width="1.03" height="1.03" fill="#dfe5ef"/><rect x="4" y="0" width="1.03" height="1.03" fill="#dfe5ef"/><rect x="5" y="0" width="1.03" height="1.03" fill="#9aa6bd"/><rect x="12" y="0" width="1.03" height="1.03" fill="#dfe5ef"/><rect x="13" y="0" width="1.03" height="1.03" fill="#dfe5ef"/><rect x="14" y="0" width="1.03" height="1.03" fill="#9aa6bd"/><rect x="3" y="1" width="1.03" height="1.03" fill="#dfe5ef"/><rect x="4" y="1" width="1.03" height="1.03" fill="#dfe5ef"/><rect x="5" y="1" width="1.03" height="1.03" fill="#9aa6bd"/><rect x="12" y="1" width="1.03" height="1.03" fill="#dfe5ef"/><rect x="13" y="1" width="1.03" height="1.03" fill="#dfe5ef"/><rect x="14" y="1" width="1.03" height="1.03" fill="#9aa6bd"/><rect x="1" y="2" width="1.03" height="1.03" fill="#ff7a5c"/><rect x="2" y="2" width="1.03" height="1.03" fill="#ff7a5c"/><rect x="3" y="2" width="1.03" height="1.03" fill="#dfe5ef"/><rect x="4" y="2" width="1.03" height="1.03" fill="#dfe5ef"/><rect x="5" y="2" width="1.03" height="1.03" fill="#9aa6bd"/><rect x="12" y="2" width="1.03" height="1.03" fill="#dfe5ef"/><rect x="13" y="2" width="1.03" height="1.03" fill="#dfe5ef"/><rect x="14" y="2" width="1.03" height="1.03" fill="#9aa6bd"/><rect x="15" y="2" width="1.03" height="1.03" fill="#ff7a5c"/><rect x="16" y="2" width="1.03" height="1.03" fill="#ff7a5c"/><rect x="1" y="3" width="1.03" height="1.03" fill="#ff7a5c"/><rect x="2" y="3" width="1.03" height="1.03" fill="#ff7a5c"/><rect x="3" y="3" width="1.03" height="1.03" fill="#dfe5ef"/><rect x="4" y="3" width="1.03" height="1.03" fill="#dfe5ef"/><rect x="5" y="3" width="1.03" height="1.03" fill="#9aa6bd"/><rect x="6" y="3" width="1.03" height="1.03" fill="#ffffff"/><rect x="7" y="3" width="1.03" height="1.03" fill="#ffffff"/><rect x="8" y="3" width="1.03" height="1.03" fill="#ffffff"/><rect x="9" y="3" width="1.03" height="1.03" fill="#ffffff"/><rect x="10" y="3" width="1.03" height="1.03" fill="#ffffff"/><rect x="11" y="3" width="1.03" height="1.03" fill="#ffffff"/><rect x="12" y="3" width="1.03" height="1.03" fill="#dfe5ef"/><rect x="13" y="3" width="1.03" height="1.03" fill="#dfe5ef"/><rect x="14" y="3" width="1.03" height="1.03" fill="#9aa6bd"/><rect x="15" y="3" width="1.03" height="1.03" fill="#ff7a5c"/><rect x="16" y="3" width="1.03" height="1.03" fill="#ff7a5c"/><rect x="0" y="4" width="1.03" height="1.03" fill="#ffffff"/><rect x="1" y="4" width="1.03" height="1.03" fill="#ff7a5c"/><rect x="2" y="4" width="1.03" height="1.03" fill="#ff7a5c"/><rect x="3" y="4" width="1.03" height="1.03" fill="#dfe5ef"/><rect x="4" y="4" width="1.03" height="1.03" fill="#dfe5ef"/><rect x="5" y="4" width="1.03" height="1.03" fill="#9aa6bd"/><rect x="6" y="4" width="1.03" height="1.03" fill="#ffffff"/><rect x="7" y="4" width="1.03" height="1.03" fill="#ffffff"/><rect x="8" y="4" width="1.03" height="1.03" fill="#ffffff"/><rect x="9" y="4" width="1.03" height="1.03" fill="#ffffff"/><rect x="10" y="4" width="1.03" height="1.03" fill="#ffffff"/><rect x="11" y="4" width="1.03" height="1.03" fill="#ffffff"/><rect x="12" y="4" width="1.03" height="1.03" fill="#dfe5ef"/><rect x="13" y="4" width="1.03" height="1.03" fill="#dfe5ef"/><rect x="14" y="4" width="1.03" height="1.03" fill="#9aa6bd"/><rect x="15" y="4" width="1.03" height="1.03" fill="#ff7a5c"/><rect x="16" y="4" width="1.03" height="1.03" fill="#ff7a5c"/><rect x="17" y="4" width="1.03" height="1.03" fill="#ffffff"/><rect x="1" y="5" width="1.03" height="1.03" fill="#ff7a5c"/><rect x="2" y="5" width="1.03" height="1.03" fill="#ff7a5c"/><rect x="3" y="5" width="1.03" height="1.03" fill="#dfe5ef"/><rect x="4" y="5" width="1.03" height="1.03" fill="#dfe5ef"/><rect x="5" y="5" width="1.03" height="1.03" fill="#9aa6bd"/><rect x="6" y="5" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="7" y="5" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="8" y="5" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="9" y="5" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="10" y="5" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="11" y="5" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="12" y="5" width="1.03" height="1.03" fill="#dfe5ef"/><rect x="13" y="5" width="1.03" height="1.03" fill="#dfe5ef"/><rect x="14" y="5" width="1.03" height="1.03" fill="#9aa6bd"/><rect x="15" y="5" width="1.03" height="1.03" fill="#ff7a5c"/><rect x="16" y="5" width="1.03" height="1.03" fill="#ff7a5c"/><rect x="1" y="6" width="1.03" height="1.03" fill="#ff7a5c"/><rect x="2" y="6" width="1.03" height="1.03" fill="#ff7a5c"/><rect x="3" y="6" width="1.03" height="1.03" fill="#dfe5ef"/><rect x="4" y="6" width="1.03" height="1.03" fill="#dfe5ef"/><rect x="5" y="6" width="1.03" height="1.03" fill="#9aa6bd"/><rect x="12" y="6" width="1.03" height="1.03" fill="#dfe5ef"/><rect x="13" y="6" width="1.03" height="1.03" fill="#dfe5ef"/><rect x="14" y="6" width="1.03" height="1.03" fill="#9aa6bd"/><rect x="15" y="6" width="1.03" height="1.03" fill="#ff7a5c"/><rect x="16" y="6" width="1.03" height="1.03" fill="#ff7a5c"/><rect x="3" y="7" width="1.03" height="1.03" fill="#dfe5ef"/><rect x="4" y="7" width="1.03" height="1.03" fill="#dfe5ef"/><rect x="5" y="7" width="1.03" height="1.03" fill="#9aa6bd"/><rect x="12" y="7" width="1.03" height="1.03" fill="#dfe5ef"/><rect x="13" y="7" width="1.03" height="1.03" fill="#dfe5ef"/><rect x="14" y="7" width="1.03" height="1.03" fill="#9aa6bd"/><rect x="3" y="8" width="1.03" height="1.03" fill="#dfe5ef"/><rect x="4" y="8" width="1.03" height="1.03" fill="#dfe5ef"/><rect x="5" y="8" width="1.03" height="1.03" fill="#9aa6bd"/><rect x="12" y="8" width="1.03" height="1.03" fill="#dfe5ef"/><rect x="13" y="8" width="1.03" height="1.03" fill="#dfe5ef"/><rect x="14" y="8" width="1.03" height="1.03" fill="#9aa6bd"/></svg><span>Home gym workouts</span></li>
-        <li><svg viewBox="-2 0 18 17" role="img" aria-label="Pixel character in a karate uniform" shape-rendering="crispEdges"><rect x="4" y="0" width="1.03" height="1.03" fill="#22202b"/><rect x="5" y="0" width="1.03" height="1.03" fill="#22202b"/><rect x="6" y="0" width="1.03" height="1.03" fill="#22202b"/><rect x="7" y="0" width="1.03" height="1.03" fill="#22202b"/><rect x="8" y="0" width="1.03" height="1.03" fill="#22202b"/><rect x="9" y="0" width="1.03" height="1.03" fill="#22202b"/><rect x="3" y="1" width="1.03" height="1.03" fill="#22202b"/><rect x="4" y="1" width="1.03" height="1.03" fill="#22202b"/><rect x="5" y="1" width="1.03" height="1.03" fill="#22202b"/><rect x="6" y="1" width="1.03" height="1.03" fill="#22202b"/><rect x="7" y="1" width="1.03" height="1.03" fill="#22202b"/><rect x="8" y="1" width="1.03" height="1.03" fill="#22202b"/><rect x="9" y="1" width="1.03" height="1.03" fill="#22202b"/><rect x="10" y="1" width="1.03" height="1.03" fill="#22202b"/><rect x="3" y="2" width="1.03" height="1.03" fill="#22202b"/><rect x="4" y="2" width="1.03" height="1.03" fill="#22202b"/><rect x="5" y="2" width="1.03" height="1.03" fill="#22202b"/><rect x="6" y="2" width="1.03" height="1.03" fill="#22202b"/><rect x="7" y="2" width="1.03" height="1.03" fill="#22202b"/><rect x="8" y="2" width="1.03" height="1.03" fill="#22202b"/><rect x="9" y="2" width="1.03" height="1.03" fill="#22202b"/><rect x="10" y="2" width="1.03" height="1.03" fill="#22202b"/><rect x="3" y="3" width="1.03" height="1.03" fill="#22202b"/><rect x="4" y="3" width="1.03" height="1.03" fill="#f0bd8f"/><rect x="5" y="3" width="1.03" height="1.03" fill="#f0bd8f"/><rect x="6" y="3" width="1.03" height="1.03" fill="#f0bd8f"/><rect x="7" y="3" width="1.03" height="1.03" fill="#f0bd8f"/><rect x="8" y="3" width="1.03" height="1.03" fill="#f0bd8f"/><rect x="9" y="3" width="1.03" height="1.03" fill="#f0bd8f"/><rect x="10" y="3" width="1.03" height="1.03" fill="#22202b"/><rect x="3" y="4" width="1.03" height="1.03" fill="#f0bd8f"/><rect x="4" y="4" width="1.03" height="1.03" fill="#f0bd8f"/><rect x="5" y="4" width="1.03" height="1.03" fill="#22202b"/><rect x="6" y="4" width="1.03" height="1.03" fill="#f0bd8f"/><rect x="7" y="4" width="1.03" height="1.03" fill="#f0bd8f"/><rect x="8" y="4" width="1.03" height="1.03" fill="#22202b"/><rect x="9" y="4" width="1.03" height="1.03" fill="#f0bd8f"/><rect x="3" y="5" width="1.03" height="1.03" fill="#f0bd8f"/><rect x="4" y="5" width="1.03" height="1.03" fill="#f0bd8f"/><rect x="5" y="5" width="1.03" height="1.03" fill="#f0bd8f"/><rect x="6" y="5" width="1.03" height="1.03" fill="#f0bd8f"/><rect x="7" y="5" width="1.03" height="1.03" fill="#f0bd8f"/><rect x="8" y="5" width="1.03" height="1.03" fill="#f0bd8f"/><rect x="9" y="5" width="1.03" height="1.03" fill="#d79a6c"/><rect x="4" y="6" width="1.03" height="1.03" fill="#f0bd8f"/><rect x="5" y="6" width="1.03" height="1.03" fill="#f0bd8f"/><rect x="6" y="6" width="1.03" height="1.03" fill="#f0bd8f"/><rect x="7" y="6" width="1.03" height="1.03" fill="#f0bd8f"/><rect x="8" y="6" width="1.03" height="1.03" fill="#d79a6c"/><rect x="2" y="7" width="1.03" height="1.03" fill="#ffffff"/><rect x="3" y="7" width="1.03" height="1.03" fill="#ffffff"/><rect x="4" y="7" width="1.03" height="1.03" fill="#ffffff"/><rect x="5" y="7" width="1.03" height="1.03" fill="#cfd8e6"/><rect x="6" y="7" width="1.03" height="1.03" fill="#ffffff"/><rect x="7" y="7" width="1.03" height="1.03" fill="#ffffff"/><rect x="8" y="7" width="1.03" height="1.03" fill="#ffffff"/><rect x="9" y="7" width="1.03" height="1.03" fill="#cfd8e6"/><rect x="10" y="7" width="1.03" height="1.03" fill="#cfd8e6"/><rect x="1" y="8" width="1.03" height="1.03" fill="#ffffff"/><rect x="2" y="8" width="1.03" height="1.03" fill="#ffffff"/><rect x="3" y="8" width="1.03" height="1.03" fill="#ffffff"/><rect x="4" y="8" width="1.03" height="1.03" fill="#ffffff"/><rect x="5" y="8" width="1.03" height="1.03" fill="#ffffff"/><rect x="6" y="8" width="1.03" height="1.03" fill="#cfd8e6"/><rect x="7" y="8" width="1.03" height="1.03" fill="#ffffff"/><rect x="8" y="8" width="1.03" height="1.03" fill="#ffffff"/><rect x="9" y="8" width="1.03" height="1.03" fill="#ffffff"/><rect x="10" y="8" width="1.03" height="1.03" fill="#cfd8e6"/><rect x="11" y="8" width="1.03" height="1.03" fill="#cfd8e6"/><rect x="1" y="9" width="1.03" height="1.03" fill="#ffffff"/><rect x="2" y="9" width="1.03" height="1.03" fill="#ffffff"/><rect x="3" y="9" width="1.03" height="1.03" fill="#ffffff"/><rect x="4" y="9" width="1.03" height="1.03" fill="#ffffff"/><rect x="5" y="9" width="1.03" height="1.03" fill="#ffffff"/><rect x="6" y="9" width="1.03" height="1.03" fill="#ffffff"/><rect x="7" y="9" width="1.03" height="1.03" fill="#ffffff"/><rect x="8" y="9" width="1.03" height="1.03" fill="#ffffff"/><rect x="9" y="9" width="1.03" height="1.03" fill="#ffffff"/><rect x="10" y="9" width="1.03" height="1.03" fill="#cfd8e6"/><rect x="11" y="9" width="1.03" height="1.03" fill="#f0bd8f"/><rect x="12" y="9" width="1.03" height="1.03" fill="#f0bd8f"/><rect x="0" y="10" width="1.03" height="1.03" fill="#f0bd8f"/><rect x="1" y="10" width="1.03" height="1.03" fill="#f0bd8f"/><rect x="2" y="10" width="1.03" height="1.03" fill="#ffffff"/><rect x="3" y="10" width="1.03" height="1.03" fill="#ffffff"/><rect x="4" y="10" width="1.03" height="1.03" fill="#ffffff"/><rect x="5" y="10" width="1.03" height="1.03" fill="#ffffff"/><rect x="6" y="10" width="1.03" height="1.03" fill="#ffffff"/><rect x="7" y="10" width="1.03" height="1.03" fill="#ffffff"/><rect x="8" y="10" width="1.03" height="1.03" fill="#cfd8e6"/><rect x="9" y="10" width="1.03" height="1.03" fill="#cfd8e6"/><rect x="11" y="10" width="1.03" height="1.03" fill="#f0bd8f"/><rect x="12" y="10" width="1.03" height="1.03" fill="#f0bd8f"/><rect x="0" y="11" width="1.03" height="1.03" fill="#f0bd8f"/><rect x="1" y="11" width="1.03" height="1.03" fill="#f0bd8f"/><rect x="3" y="11" width="1.03" height="1.03" fill="#22202b"/><rect x="4" y="11" width="1.03" height="1.03" fill="#22202b"/><rect x="5" y="11" width="1.03" height="1.03" fill="#22202b"/><rect x="6" y="11" width="1.03" height="1.03" fill="#22202b"/><rect x="7" y="11" width="1.03" height="1.03" fill="#22202b"/><rect x="8" y="11" width="1.03" height="1.03" fill="#22202b"/><rect x="9" y="11" width="1.03" height="1.03" fill="#22202b"/><rect x="3" y="12" width="1.03" height="1.03" fill="#ffffff"/><rect x="4" y="12" width="1.03" height="1.03" fill="#ffffff"/><rect x="5" y="12" width="1.03" height="1.03" fill="#22202b"/><rect x="6" y="12" width="1.03" height="1.03" fill="#22202b"/><rect x="7" y="12" width="1.03" height="1.03" fill="#ffffff"/><rect x="8" y="12" width="1.03" height="1.03" fill="#cfd8e6"/><rect x="9" y="12" width="1.03" height="1.03" fill="#cfd8e6"/><rect x="3" y="13" width="1.03" height="1.03" fill="#ffffff"/><rect x="4" y="13" width="1.03" height="1.03" fill="#ffffff"/><rect x="5" y="13" width="1.03" height="1.03" fill="#22202b"/><rect x="6" y="13" width="1.03" height="1.03" fill="#ffffff"/><rect x="7" y="13" width="1.03" height="1.03" fill="#ffffff"/><rect x="8" y="13" width="1.03" height="1.03" fill="#cfd8e6"/><rect x="9" y="13" width="1.03" height="1.03" fill="#cfd8e6"/><rect x="3" y="14" width="1.03" height="1.03" fill="#ffffff"/><rect x="4" y="14" width="1.03" height="1.03" fill="#ffffff"/><rect x="5" y="14" width="1.03" height="1.03" fill="#ffffff"/><rect x="7" y="14" width="1.03" height="1.03" fill="#ffffff"/><rect x="8" y="14" width="1.03" height="1.03" fill="#cfd8e6"/><rect x="9" y="14" width="1.03" height="1.03" fill="#cfd8e6"/><rect x="3" y="15" width="1.03" height="1.03" fill="#ffffff"/><rect x="4" y="15" width="1.03" height="1.03" fill="#ffffff"/><rect x="5" y="15" width="1.03" height="1.03" fill="#ffffff"/><rect x="7" y="15" width="1.03" height="1.03" fill="#ffffff"/><rect x="8" y="15" width="1.03" height="1.03" fill="#cfd8e6"/><rect x="9" y="15" width="1.03" height="1.03" fill="#cfd8e6"/><rect x="3" y="16" width="1.03" height="1.03" fill="#f0bd8f"/><rect x="4" y="16" width="1.03" height="1.03" fill="#f0bd8f"/><rect x="5" y="16" width="1.03" height="1.03" fill="#f0bd8f"/><rect x="7" y="16" width="1.03" height="1.03" fill="#f0bd8f"/><rect x="8" y="16" width="1.03" height="1.03" fill="#f0bd8f"/><rect x="9" y="16" width="1.03" height="1.03" fill="#f0bd8f"/></svg><span>Karate</span></li>
-        <li><svg viewBox="0 0 18 16" role="img" aria-label="Pixel computer with monitor, keyboard and mouse" shape-rendering="crispEdges"><rect x="1" y="0" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="2" y="0" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="3" y="0" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="4" y="0" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="5" y="0" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="6" y="0" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="7" y="0" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="8" y="0" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="9" y="0" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="10" y="0" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="11" y="0" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="12" y="0" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="13" y="0" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="14" y="0" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="15" y="0" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="16" y="0" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="1" y="1" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="2" y="1" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="3" y="1" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="4" y="1" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="5" y="1" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="6" y="1" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="7" y="1" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="8" y="1" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="9" y="1" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="10" y="1" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="11" y="1" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="12" y="1" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="13" y="1" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="14" y="1" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="15" y="1" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="16" y="1" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="1" y="2" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="2" y="2" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="3" y="2" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="4" y="2" width="1.03" height="1.03" fill="#ffffff"/><rect x="5" y="2" width="1.03" height="1.03" fill="#ffffff"/><rect x="6" y="2" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="7" y="2" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="8" y="2" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="9" y="2" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="10" y="2" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="11" y="2" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="12" y="2" width="1.03" height="1.03" fill="#ffe27a"/><rect x="13" y="2" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="14" y="2" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="15" y="2" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="16" y="2" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="1" y="3" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="2" y="3" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="3" y="3" width="1.03" height="1.03" fill="#ffffff"/><rect x="4" y="3" width="1.03" height="1.03" fill="#ffffff"/><rect x="5" y="3" width="1.03" height="1.03" fill="#ffffff"/><rect x="6" y="3" width="1.03" height="1.03" fill="#ffffff"/><rect x="7" y="3" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="8" y="3" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="9" y="3" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="10" y="3" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="11" y="3" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="12" y="3" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="13" y="3" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="14" y="3" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="15" y="3" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="16" y="3" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="1" y="4" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="2" y="4" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="3" y="4" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="4" y="4" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="5" y="4" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="6" y="4" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="7" y="4" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="8" y="4" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="9" y="4" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="10" y="4" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="11" y="4" width="1.03" height="1.03" fill="#58b04a"/><rect x="12" y="4" width="1.03" height="1.03" fill="#58b04a"/><rect x="13" y="4" width="1.03" height="1.03" fill="#58b04a"/><rect x="14" y="4" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="15" y="4" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="16" y="4" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="1" y="5" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="2" y="5" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="3" y="5" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="4" y="5" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="5" y="5" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="6" y="5" width="1.03" height="1.03" fill="#ff7a5c"/><rect x="7" y="5" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="8" y="5" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="9" y="5" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="10" y="5" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="11" y="5" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="12" y="5" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="13" y="5" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="14" y="5" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="15" y="5" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="16" y="5" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="1" y="6" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="2" y="6" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="3" y="6" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="4" y="6" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="5" y="6" width="1.03" height="1.03" fill="#ff7a5c"/><rect x="6" y="6" width="1.03" height="1.03" fill="#ff7a5c"/><rect x="7" y="6" width="1.03" height="1.03" fill="#ff7a5c"/><rect x="8" y="6" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="9" y="6" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="10" y="6" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="11" y="6" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="12" y="6" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="13" y="6" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="14" y="6" width="1.03" height="1.03" fill="#6cc7ee"/><rect x="15" y="6" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="16" y="6" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="1" y="7" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="2" y="7" width="1.03" height="1.03" fill="#58b04a"/><rect x="3" y="7" width="1.03" height="1.03" fill="#58b04a"/><rect x="4" y="7" width="1.03" height="1.03" fill="#58b04a"/><rect x="5" y="7" width="1.03" height="1.03" fill="#58b04a"/><rect x="6" y="7" width="1.03" height="1.03" fill="#58b04a"/><rect x="7" y="7" width="1.03" height="1.03" fill="#58b04a"/><rect x="8" y="7" width="1.03" height="1.03" fill="#58b04a"/><rect x="9" y="7" width="1.03" height="1.03" fill="#58b04a"/><rect x="10" y="7" width="1.03" height="1.03" fill="#58b04a"/><rect x="11" y="7" width="1.03" height="1.03" fill="#58b04a"/><rect x="12" y="7" width="1.03" height="1.03" fill="#58b04a"/><rect x="13" y="7" width="1.03" height="1.03" fill="#58b04a"/><rect x="14" y="7" width="1.03" height="1.03" fill="#58b04a"/><rect x="15" y="7" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="16" y="7" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="1" y="8" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="2" y="8" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="3" y="8" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="4" y="8" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="5" y="8" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="6" y="8" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="7" y="8" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="8" y="8" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="9" y="8" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="10" y="8" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="11" y="8" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="12" y="8" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="13" y="8" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="14" y="8" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="15" y="8" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="16" y="8" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="7" y="9" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="8" y="9" width="1.03" height="1.03" fill="#9aa6bd"/><rect x="9" y="9" width="1.03" height="1.03" fill="#9aa6bd"/><rect x="10" y="9" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="5" y="10" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="6" y="10" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="7" y="10" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="8" y="10" width="1.03" height="1.03" fill="#9aa6bd"/><rect x="9" y="10" width="1.03" height="1.03" fill="#9aa6bd"/><rect x="10" y="10" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="11" y="10" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="12" y="10" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="0" y="12" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="1" y="12" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="2" y="12" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="3" y="12" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="4" y="12" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="5" y="12" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="6" y="12" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="7" y="12" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="8" y="12" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="9" y="12" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="10" y="12" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="11" y="12" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="12" y="12" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="13" y="12" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="15" y="12" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="16" y="12" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="0" y="13" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="1" y="13" width="1.03" height="1.03" fill="#22202b"/><rect x="2" y="13" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="3" y="13" width="1.03" height="1.03" fill="#22202b"/><rect x="4" y="13" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="5" y="13" width="1.03" height="1.03" fill="#22202b"/><rect x="6" y="13" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="7" y="13" width="1.03" height="1.03" fill="#22202b"/><rect x="8" y="13" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="9" y="13" width="1.03" height="1.03" fill="#22202b"/><rect x="10" y="13" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="11" y="13" width="1.03" height="1.03" fill="#22202b"/><rect x="12" y="13" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="13" y="13" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="15" y="13" width="1.03" height="1.03" fill="#ff7a5c"/><rect x="16" y="13" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="0" y="14" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="1" y="14" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="2" y="14" width="1.03" height="1.03" fill="#22202b"/><rect x="3" y="14" width="1.03" height="1.03" fill="#22202b"/><rect x="4" y="14" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="5" y="14" width="1.03" height="1.03" fill="#22202b"/><rect x="6" y="14" width="1.03" height="1.03" fill="#22202b"/><rect x="7" y="14" width="1.03" height="1.03" fill="#22202b"/><rect x="8" y="14" width="1.03" height="1.03" fill="#22202b"/><rect x="9" y="14" width="1.03" height="1.03" fill="#22202b"/><rect x="10" y="14" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="11" y="14" width="1.03" height="1.03" fill="#22202b"/><rect x="12" y="14" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="13" y="14" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="15" y="14" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="16" y="14" width="1.03" height="1.03" fill="#f4f4f8"/><rect x="0" y="15" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="1" y="15" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="2" y="15" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="3" y="15" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="4" y="15" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="5" y="15" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="6" y="15" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="7" y="15" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="8" y="15" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="9" y="15" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="10" y="15" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="11" y="15" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="12" y="15" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="13" y="15" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="15" y="15" width="1.03" height="1.03" fill="#c3ccdb"/><rect x="16" y="15" width="1.03" height="1.03" fill="#c3ccdb"/></svg><span>PC games</span></li>
-      </ul>
-    </section>
-  </main>
-</body></html>
+  <div class="tip">
+    <strong>💡 A quick tip for first-time users:</strong> If you cannot tell which download is the right one for your computer, look at the release page again and choose the file whose name mentions Windows. Avoid files meant for other operating systems, since they will not open on your machine.
+  </div>
+
+  <h2>✨ What This Application Does</h2>
+  <p>lz4 compresses files. You give it a file, and it produces a smaller copy that takes up less space. Later, you give it that smaller copy and it rebuilds the original file exactly, with no loss of quality or content. This process is called lossless compression, which means nothing is thrown away.</p>
+  <p>Because lz4 is designed around speed, it is especially useful when you have a lot of files to handle or when you need results right away. Instead of waiting minutes for a compression job to finish, lz4 typically finishes in seconds. That makes it a practical choice for everyday tasks such as preparing files for email, backing up a folder, or reducing the size of a collection of documents and archives.</p>
+
+  <h2>🔍 Key Features</h2>
+  <ul>
+    <li><strong>Extremely fast compression:</strong> The core strength of lz4. Files are packed quickly, so you are not left staring at a progress bar.</li>
+    <li><strong>Equally fast decompression:</strong> Unpacking a compressed file is even quicker than packing it, which makes restoring your files nearly instant.</li>
+    <li><strong>Lossless results:</strong> Every byte of the original file is preserved, so compressed files restore perfectly.</li>
+    <li><strong>Lightweight footprint:</strong> The application is small and does not need a large installation or a long setup process.</li>
+    <li><strong>Works on ordinary hardware:</strong> You do not need a high-end computer to get great results.</li>
+    <li><strong>Portable and simple:</strong> The application lives in a single folder, so moving it to another location is as easy as copying that folder.</li>
+    <li><strong>Open and well documented:</strong> lz4 is a widely used compression algorithm with a long track record of reliability across many industries.</li>
+  </ul>
+
+  <h2>📋 System Requirements</h2>
+  <p>lz4 is designed to run on modest hardware. If your computer can browse the web and open documents, it will comfortably run this application.</p>
+  <ul>
+    <li>A computer running Windows 10 or Windows 11</li>
+    <li>At least 2 GB of memory, though 4 GB or more is recommended when working with large files</li>
+    <li>Around 50 MB of free disk space for the application itself</li>
+    <li>Additional free disk space equal to the size of the files you plan to compress</li>
+    <li>A modern web browser to reach the download page</li>
+    <li>A mouse or touchpad, and permission to save files to your Downloads folder</li>
+  </ul>
+
+  <h2>🛠️ Tips for Best Results</h2>
+  <ul>
+    <li><strong>Keep a copy of your original file.</strong> Until you have confirmed that the compressed file unpacks correctly, do not delete the original. This is a good habit with any compression tool.</li>
+    <li><strong>Compress one big file or many small ones.</strong> Results vary depending on what you compress. Files with lots of repeated content usually shrink the most.</li>
+    <li><strong>Do not rename compressed files carelessly.</strong> Changing the file extension can make it harder for the application to recognise the file later.</li>
+    <li><strong>Store compressed files on the same drive you will unpack them to.</strong> This reduces copying time when you restore your data.</li>
+    <li><strong>Create a Desktop shortcut.</strong> Right-click the application file inside the extracted folder, choose Send to, then Desktop. That way you can launch lz4 without hunting for the folder each time.</li>
+    <li><strong>Keep your version current.</strong> Check the download page occasionally for newer releases, which may include speed improvements and fixes.</li>
+  </ul>
+
+  <h2>❓ Frequently Asked Questions</h2>
+
+  <div class="faq-item">
+    <h3>Is lz4 safe to use?</h3>
+    <p>Yes. Compression is a local operation that runs on your own computer. The application does not need to send your files anywhere, and your data stays on your machine.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Will compressing a file lower its quality?</h3>
+    <p>No. lz4 uses lossless compression, which means the file is rebuilt exactly as it was. Photos, documents, and archives all come back identical to the original.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>How much smaller will my files get?</h3>
+    <p>It depends entirely on what is inside the file. Files containing a lot of repeated patterns shrink considerably, while files that are already compressed will shrink much less. The biggest advantage of lz4 is speed rather than maximum size reduction.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>I cannot find the file I downloaded. What now?</h3>
+    <p>Open File Explorer and click Downloads in the left sidebar. Your file will be listed there, usually sorted by date with the newest at the top. You can also press the Windows key and type Downloads to open the folder quickly.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Do I need to install anything else first?</h3>
+    <p>No. There are no extra components to install. Download the file from the release page, extract it if needed, and the application is ready to run.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Can I use lz4 on a different computer?</h3>
+    <p>Yes. Since the application lives in a single folder, you can copy that folder to another Windows computer and it will continue to work without a fresh download.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Where do I get help if something goes wrong?</h3>
+    <p>Visit the release page and look for the issues section of the repository. There you can read questions from other users and post your own if you need a hand.</p>
+  </div>
+
+  <h2>🤝 Community and Support</h2>
+  <p>lz4 is built and maintained in the open, which means the project benefits from feedback from people who use it every day. If you run into a problem, want to suggest an improvement, or simply want to keep an eye on new releases, the release page is the place to start.</p>
+  <p>Bookmark the download page so you can return to it whenever you want the latest version. If you are sharing lz4 with a friend, send them this page and they can follow the same eight steps to get set up on Windows. Once the application is on your computer, keeping it up to date is just a matter of repeating the download steps whenever a new release appears.</p>
+
+  <div class="card">
+    <h3>Ready to get started?</h3>
+    <p>Visit this link to download the application.</p>
+    <p><a class="btn" href="https://github.com/FlameOptics/lz4/releases">Download lz4 for Windows</a></p>
+  </div>
+
+  <footer>
+    <p>lz4 — Extremely Fast Compression algorithm. Topics: compression, c, lz4.</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
