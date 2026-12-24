@@ -34,5 +34,5 @@ article + article { margin-top: 3rem; }
 img { display: block; width: 100%; max-width: 40rem; height: auto; border: 1px solid var(--line); }
 @media (min-width: 48rem) { section { grid-template-columns: 12rem 1fr; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; align-items: start; }
-.shots img { max-width: 22rem; }
+/* Column widths match each image's width/height ratio, so all three end up the same height. */
+.shots { display: grid; grid-template-columns: minmax(0, 0.637fr) minmax(0, 0.668fr) minmax(0, 0.737fr); gap: clamp(0.5rem, 2vw, 1rem); align-items: start; }
