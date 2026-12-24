@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jay Ong, backend developer</title>
+  <meta name="description" content="Jay Ong is a backend developer working with Elixir, Phoenix and PostgreSQL.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Jay Ong</h1>
+    <p class="lead">Backend developer working with Elixir, Phoenix and PostgreSQL.</p>
+    <nav aria-label="Main">
+      <a href="#about">About me</a>
+      <a href="#work">What I do</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="https://github.com/OngJiaLe">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="about">
+      <h2>About me</h2>
+      <div>
+        <p>I'm Jay, a backend developer. I'm interested in software architecture, scalable backend systems, automation and AI.</p>
+        <p>I build with AI tools, including Claude.</p>
+      </div>
+    </section>
+
+    <section id="work">
+      <h2>What I do</h2>
+      <dl>
+        <dt>Backend systems</dt>
+        <dd>Web applications in Elixir and Phoenix, with PostgreSQL behind them.</dd>
+        <dt>Automation</dt>
+        <dd>Background jobs that take over repetitive work, such as importing product data from CSV files.</dd>
+        <dt>Small web apps</dt>
+        <dd>Static pages that run entirely in the browser, with no server to maintain.</dd>
+      </dl>
+    </section>
+
+    <section id="portfolio">
+      <h2>Portfolio</h2>
+      <div>
+        <article>
+          <a href="https://ongjiale.github.io/my-monthly-spotify/"><img src="images/listening-receipt.png" class="tall" width="780" height="1224" alt="Listening Receipt in the Polaroid design: three album covers above a handwritten list of tracks 4 to 10, total 38:23"></a>
+          <h3>Listening Receipt</h3>
+          <p>Your top 10 Spotify tracks from the last 4 weeks, printed as a receipt. It has 12 designs, from cassette to boarding pass, and saves the result as an image.</p>
+          <p>There is no server: tracks are fetched and drawn in the browser, and never sent to me.</p>
+          <p class="note">Spotify limits login to people I have added.</p>
+          <p class="links"><a href="https://ongjiale.github.io/my-monthly-spotify/">Open Listening Receipt</a> <a href="https://github.com/OngJiaLe/my-monthly-spotify">View code</a></p>
+        </article>
+
+        <article>
+          <a href="https://github.com/OngJiaLe/data_integrator"><img src="images/data-integrator.png" width="1200" height="700" alt="Data Integrator upload history: one file with 3 rows imported and 2 failed, another with all 8 imported"></a>
+          <h3>Data Integrator</h3>
+          <p>Upload a CSV of products and watch the import run. Each row creates or updates a product, and every row gets a log entry, so one bad price doesn't stop the rest of the file.</p>
+          <p class="note">Screenshot uses sample data.</p>
+          <p>Built with Elixir, Phoenix LiveView, Oban and PostgreSQL.</p>
+          <p class="links"><a href="https://github.com/OngJiaLe/data_integrator">View code</a></p>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
